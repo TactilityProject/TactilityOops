@@ -1,14 +1,43 @@
 @import '~bootstrap/scss/_functions.scss';
 
+// Colors and fonts of the Tactility website (tactilityproject.org)
+$tactility-bg: #16171d;
+$tactility-surface: #1e1f28;
+$tactility-surface-2: #272934;
+$tactility-border: #33353f;
+$tactility-text: #cfd3da;
+$tactility-muted: #9298a5;
+$tactility-heading: #ffffff;
+$tactility-blue: #33bbff;
+$tactility-pink: #ee81c3;
+$tactility-green: #5fd38d;
+$tactility-orange: #f0a35e;
+
+$tactility-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+$tactility-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
 $theme-colors: (
-  "primary":    #33bbff,
-  "secondary":  #ee81c3,
-  //"success":    $success,
-  //"info":       $info,
-  //"warning":    $warning,
-  //"danger":     $danger,
-  //"light":      $light,
-  "dark":       #21222b
+  "primary":    $tactility-blue,
+  "secondary":  $tactility-surface-2,
+  "dark":       $tactility-bg
 );
+
+$font-family-sans-serif: $tactility-font;
+$font-family-monospace: $tactility-mono;
+$headings-color: $tactility-heading;
+$link-color: $tactility-blue;
+$link-hover-color: $tactility-pink;
+
+$body-bg-dark: $tactility-bg;
+$body-color-dark: $tactility-text;
+$body-secondary-bg-dark: $tactility-surface;
+$body-tertiary-bg-dark: $tactility-surface-2;
+$border-color-dark: $tactility-border;
+$headings-color-dark: $tactility-heading;
+$link-color-dark: $tactility-blue;
+$link-hover-color-dark: $tactility-pink;
+
+$modal-content-bg: $tactility-surface;
+$modal-content-border-color: $tactility-border;
 
 @import '~bootstrap/scss/_variables.scss';

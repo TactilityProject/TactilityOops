@@ -6,22 +6,23 @@
     <meta name="description" content="Crashlog handling for the Tactility operating system">
     <meta name="author" content="ByteWelder / Ken Van Hoeylandt">
     <meta name="robots" content="noindex">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#16171d">
     <link rel="icon" href="/src/assets/images/favicon.svg">
     <title>Oops</title>
 <script defer src="bundle.js"></script></head>
 
 <body>
 
-<header>
-  <nav class="navbar mb-4">
-    <div class="container-fluid">
-      <a class="navbar-brand mb-0 h1"><img id="NavbarImage">&nbsp;Oops...</a>
-    </div>
-  </nav>
+<header class="oops-header">
+  <div class="oops-wrap">
+    <span class="oops-brand"><img id="NavbarImage" width="28" height="28" alt="">Tactility</span>
+    <span class="oops-pill">crash report</span>
+  </div>
 </header>
 
 <div class="modal fade" id="HelpModal" tabindex="-1" aria-labelledby="HelpModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
+  <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
         <h1 class="modal-title fs-5" id="HelpModalLabel">What is this?</h1>
@@ -37,14 +38,14 @@
         </p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="oops-btn" data-bs-dismiss="modal">Close</button>
       </div>
     </div>
   </div>
 </div>
 
 <div class="modal fade" id="CommandModal" tabindex="-1" aria-labelledby="CommandModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
+  <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
         <h1 class="modal-title fs-5" id="CommandModalLabel">Commandline</h1>
@@ -53,19 +54,19 @@
       <div class="modal-body">
         <p>
           This is intended for developers and advanced users.
-          Make sure you're using the matching Tactility.elf because otherwise you get incorrect data.
+          Make sure you're using the matching <code>Tactility.elf</code> because otherwise you get incorrect data.
         </p>
-        <div id="Commandline" class="alert alert-secondary" role="alert">Test</div>
+        <pre id="Commandline" class="oops-commandline"></pre>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="oops-btn" data-bs-dismiss="modal">Close</button>
       </div>
     </div>
   </div>
 </div>
 
 <div class="modal fade" id="PrivacyModal" tabindex="-1" aria-labelledby="PrivacyModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
+  <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
         <h1 class="modal-title fs-5" id="PrivacyModalLabel">Privacy</h1>
@@ -76,15 +77,13 @@
           When you open this page, your crash information remains on your computer.
           The developers don't gather the information unless you click the share button and share it with them via email.
         </p>
-        <p>
-          The email contains:
-          <ul>
-            <li>Tactility software version</li>
-            <li>The ESP32 hardware type (ESP32, ESP32S3, etc.)</li>
-            <li>The device manufacturer and model</li>
-            <li>The callstack from the crash</li>
-          </ul>
-        </p>
+        <p>The email contains:</p>
+        <ul>
+          <li>Tactility software version</li>
+          <li>The ESP32 hardware type (ESP32, ESP32S3, etc.)</li>
+          <li>The device manufacturer and model</li>
+          <li>The callstack from the crash</li>
+        </ul>
         <p>
           The callstack information is the state of the application right when it crashed.
           It only tells the developer what code was being executed. This often shows which app was running,
@@ -92,47 +91,65 @@
         </p>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="oops-btn" data-bs-dismiss="modal">Close</button>
       </div>
     </div>
   </div>
 </div>
 
 <main role="main">
-  <section id="MainHeader" class="text-center container invisible">
-    <div class="row py-lg-1">
-    <h1 class="fw-light">Oh no! It seems that Tactility crashed!</h1>
-    <div class="lead text-muted p-4">We're very sorry about that.<br/>Please consider mailing the crash log.</div>
-  </section>
-  
-  <section id="MainShare" class="invisible">
-    <div class="container text-center">
-      <div class="row justify-content-md-center">
-        <div>
-          <button type="button" class="btn btn-main btn-primary m-2" id="Share">
-            <img id="ShareImage" />&nbsp;Share with the developer
-          </button>
-          </br>
-          <button type="button" class="btn btn-main btn-primary m-2" data-bs-toggle="modal" data-bs-target="#CommandModal">
-            <img id="TerminalImage" />&nbsp;Commandline
-          </button>
-          </br>
-          <button type="button" class="btn btn-main btn-outline-secondary m-2" id="Help" data-bs-toggle="modal" data-bs-target="#HelpModal">
-            What is this?
-          </button>
-          </br>
-          <button type="button" class="btn btn-main btn-outline-secondary m-2" id="Privacy" data-bs-toggle="modal" data-bs-target="#PrivacyModal">
-            Privacy
-          </button>
-        </div>
+  <div id="MainReport" class="d-none">
+    <section class="oops-hero">
+      <div class="oops-wrap">
+        <h1>Oops, Tactility crashed</h1>
+        <p>Sorry about that. Sending this report helps us find and fix the problem.</p>
       </div>
+    </section>
+
+    <div class="oops-wrap oops-main">
+      <section class="oops-report" aria-label="Report details">
+        <div class="oops-field">
+          <div class="oops-label">Device</div>
+          <div id="ReportBoard" class="oops-device"></div>
+          <div class="oops-pills">
+            <span id="ReportArchitecture" class="oops-pill"></span>
+            <span id="ReportVersion" class="oops-pill oops-pill-ok"></span>
+          </div>
+        </div>
+        <div class="oops-field">
+          <div class="oops-label">Callstack</div>
+          <div id="ReportStacktrace" class="oops-callstack"></div>
+        </div>
+      </section>
+
+      <button type="button" class="oops-btn oops-btn-primary" id="Share">Share with the developer</button>
+
+      <div id="UnshareableNotice" class="oops-alert d-none" role="alert">
+        <div class="oops-alert-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
+          Warning
+        </div>
+        <p>
+          Crash reports from development builds (<code>-dev</code> or <code>-snapshot</code> versions) cannot be shared.
+          Please switch to the Beta channel and report the crash again if it still happens.
+        </p>
+      </div>
+
+      <div class="oops-buttons">
+        <button type="button" class="oops-btn" data-bs-toggle="modal" data-bs-target="#CommandModal">Commandline</button>
+        <button type="button" class="oops-btn" id="Privacy" data-bs-toggle="modal" data-bs-target="#PrivacyModal">Privacy</button>
+      </div>
+
+      <p class="oops-note">
+        Nothing leaves this page until you press Share. The callstack shows which code was running, never your data.
+        <a href="#" id="Help" data-bs-toggle="modal" data-bs-target="#HelpModal">What is this?</a>
+      </p>
     </div>
-  </section>
-    
-  <section id="MainFallback" class="py-5 text-center container invisible">
-    <div class="row py-lg-1">
-    <h1 class="fw-light">Nothing to see here...</h1>
-    <div class="lead text-muted py-lg-1">(this is a landing page for QR crash reports and you seem to have nothing to report)</div>
+  </div>
+
+  <section id="MainFallback" class="oops-wrap oops-empty d-none">
+    <h1>Nothing to see here...</h1>
+    <p>This is a landing page for QR crash reports and you seem to have nothing to report.</p>
   </section>
 </main>
 

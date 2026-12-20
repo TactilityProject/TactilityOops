@@ -2,10 +2,10 @@ const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin')
 var webpack = require("webpack");
 
-module.exports = {
+module.exports = (env, argv) => ({
   entry: './src/main.js',
-  mode: 'development',
-  devtool: 'inline-source-map',
+  mode: argv.mode || 'development',
+  devtool: argv.mode === 'production' ? false : 'inline-source-map',
   output: {
     filename: 'bundle.js',
     path: path.resolve(__dirname, 'dist'),
@@ -54,6 +54,13 @@ module.exports = {
         test: /\.(png|svg|jpg|jpeg|gif)$/i,
         type: 'asset/resource'
       },
+      {
+        test: /\.(woff2)$/i,
+        type: 'asset/resource',
+        generator: {
+          filename: 'src/assets/fonts/[name][ext]'
+        }
+      },
     ]
   }
-};
+});

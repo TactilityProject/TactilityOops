@@ -20,6 +20,11 @@ Building static files into `dist/`:
 npm run build
 ```
 
+# Deployment
+
+Every push to `main` builds the site and deploys `dist/` to GitHub Pages at [oops.tactilityproject.org](https://oops.tactilityproject.org), see [.github/workflows/deploy.yml](.github/workflows/deploy.yml).
+Pull requests are built too, but not deployed.
+
 # License
 
 [GNU General Public License Version 3](LICENSE.md)

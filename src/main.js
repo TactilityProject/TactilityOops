@@ -3,14 +3,10 @@ import './scss/app.scss';
 
 window.application = null;
 
-import toolbarLogo from './asset/images/toolbar-logo.svg';
-import shareImage from './asset/images/share.svg';
-import terminalImage from './asset/images/terminal.svg';
+import tactilityLogo from './asset/images/tactility-logo.svg';
 import './asset/images/favicon.svg';
 
-NavbarImage.src = toolbarLogo;
-ShareImage.src = shareImage;
-TerminalImage.src = terminalImage;
+NavbarImage.src = tactilityLogo;
 
 const ADDR2LINE_BY_ARCHITECTURE = {
     esp32: 'xtensa-esp32-elf-addr2line',
@@ -55,6 +51,11 @@ function getReportAsText(report) {
         'Stacktrace: ' + report.stacktrace;
 }
 
+function isUnshareableVersion(version) {
+    let lower = version.toLowerCase();
+    return lower.includes('-dev') || lower.includes('-snapshot');
+}
+
 function showReport(architecture, version, board, stacktrace) {
     let stacktrace_text = decodeStackTrace(stacktrace);
     let report = new Report(
@@ -72,8 +73,19 @@ function showReport(architecture, version, board, stacktrace) {
         addr2line_tool = 'xtensa-' + architecture + '-elf-addr2line';
     }
     let commandline = addr2line_tool + " -pfiaC -e build/Tactility.elf " + stacktrace_text;
-    $('#Commandline').html(commandline);
-    
+    $('#Commandline').text(commandline);
+
+    $('#ReportBoard').text(board != null && board !== '' ? board : 'Unknown device');
+    $('#ReportArchitecture').text(architecture);
+    $('#ReportVersion').text(version);
+    $('#ReportStacktrace').text(stacktrace_text.trim());
+
+    if (isUnshareableVersion(version)) {
+        $('#Share').remove();
+        $('#ReportVersion').removeClass('oops-pill-ok').addClass('oops-pill-warn');
+        $('#UnshareableNotice').removeClass('d-none');
+    }
+
     let m_part = 'welder.';
     let m_at = '@';
     let m_subject = 'Crash report for Tactility';
@@ -82,17 +94,13 @@ function showReport(architecture, version, board, stacktrace) {
         location.href='m' + 'ailto:' + 'mail' + m_at + 'byte' + m_part + 'com' + '?subject=' + m_subject + '&body=' + m_body; 
     });
 
-    $('#MainHeader').removeClass('invisible');
-    $('#MainShare').removeClass('invisible');
-    
+    $('#MainReport').removeClass('d-none');
     $('#MainFallback').remove();
 }
 
 function showNoReport() {
-    $('#MainFallback').removeClass('invisible');
-    
-    $('#MainHeader').remove();
-    $('#MainShare').remove();
+    $('#MainFallback').removeClass('d-none');
+    $('#MainReport').remove();
 }
 
 $(document).ready(function() {
