@@ -18,6 +18,7 @@ const ADDR2LINE_BY_ARCHITECTURE = {
     esp32c6: 'riscv32-esp-elf-addr2line',
     esp32h2: 'riscv32-esp-elf-addr2line',
     esp32p4: 'riscv32-esp-elf-addr2line',
+    esp32s31: 'riscv32-esp-elf-addr2line',
 };
 
 class Report {
@@ -69,8 +70,8 @@ function showReport(architecture, version, board, stacktrace) {
     
     let addr2line_tool = ADDR2LINE_BY_ARCHITECTURE[architecture];
     if (addr2line_tool == null) {
-        console.error('Unknown architecture "' + architecture + '", falling back to xtensa toolchain guess');
-        addr2line_tool = 'xtensa-' + architecture + '-elf-addr2line';
+        console.error('Unknown architecture "' + architecture + '", falling back to RISC-V toolchain');
+        addr2line_tool = 'riscv32-esp-elf-addr2line';
     }
     let commandline = addr2line_tool + " -pfiaC -e build/Tactility.elf " + stacktrace_text;
     $('#Commandline').text(commandline);
